@@ -158,3 +158,7 @@ poetry run pytest --cov -v=store
 # Test Report generated
 
 ![Relatorio de teste - cobertura](images/relatorio_cobertura.jpg)
+
+# Project Docs
+
+![DOCS do Projeto](images/docs_do_projeto.jpg)

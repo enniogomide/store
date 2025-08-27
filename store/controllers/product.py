@@ -22,7 +22,10 @@ from store.usecases.product import (
 router = APIRouter(tags=["products"])
 
 
-@router.post(path="/", status_code=status.HTTP_201_CREATED)
+@router.post(path="/",
+             summary="Criar um novo produto",
+             status_code=status.HTTP_201_CREATED
+)
 async def post(
     body: ProductIn = Body(...), usecase: ProductUsecase = Depends()
 ) -> ProductOut:
@@ -32,7 +35,10 @@ async def post(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=exc.message)
 
 
-@router.get(path="/{id}", status_code=status.HTTP_200_OK)
+@router.get(path="/{id}",
+            summary="Pesquisar um produto pelo ID (uuid)",
+            status_code=status.HTTP_200_OK
+)
 async def get(
     id: UUID4 = Path(alias="id"), usecase: ProductUsecase = Depends()
 ) -> ProductOut:
@@ -46,7 +52,7 @@ async def get(
 
 @router.get(
     path="/",
-    summary="Lista todos os produtos",
+    summary="Lista todos os produtos (paginação e filtros)",
     status_code=status.HTTP_200_OK,
     response_model=list[ProductOut],
 )
@@ -64,7 +70,10 @@ async def query(
     return await usecase.query(offset, limit, price_min, price_max)
 
 
-@router.patch(path="/{id}", status_code=status.HTTP_200_OK)
+@router.patch(path="/{id}",
+              summary="Atualizar produto. Informar id (uuid)",
+              status_code=status.HTTP_200_OK
+)
 async def patch(
     id: UUID4 = Path(alias="id"),
     body: ProductUpdate = Body(...),
@@ -76,7 +85,9 @@ async def patch(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=exc.message)
 
 
-@router.delete(path="/{id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(path="/{id}",
+               summary="Excluir um produto. Informar id (uuid)",
+               status_code=status.HTTP_204_NO_CONTENT)
 async def delete(
     id: UUID4 = Path(alias="id"), usecase: ProductUsecase = Depends()
 ) -> None:
